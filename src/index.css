@@ -1073,12 +1073,446 @@ html, body, #root {
 }
 
 /* ========================================
+   Polaris Tooltip
+   ======================================== */
+.polaris-tooltip {
+  background: rgba(8, 8, 20, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(240, 236, 228, 0.1);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.polaris-tooltip-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.08em;
+}
+
+.polaris-tooltip-detail {
+  font-size: 9px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ========================================
+   Deep Sky Catalogue Panel
+   ======================================== */
+.dsc-panel {
+  position: fixed;
+  right: 420px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 350px;
+  max-height: 82vh;
+  border-radius: 18px;
+  padding: 28px;
+  overflow-y: auto;
+  z-index: 31;
+}
+
+/* ---- Header ---- */
+.dsc-header {
+  margin-bottom: 12px;
+}
+
+.dsc-type-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent-teal);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.dsc-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+  color: var(--color-text-primary);
+}
+
+.dsc-object-count {
+  font-size: 0.62rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.12em;
+}
+
+/* ---- Object Selector ---- */
+.dsc-selector {
+  margin-bottom: 18px;
+}
+
+.dsc-selector-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.dsc-dropdown-wrapper {
+  position: relative;
+}
+
+.dsc-dropdown-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-smooth);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.dsc-dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dsc-dropdown-trigger.open {
+  border-color: rgba(126, 202, 193, 0.2);
+  background: rgba(126, 202, 193, 0.04);
+}
+
+.dsc-dropdown-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.dsc-dropdown-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: 0.03em;
+}
+
+.dsc-dropdown-catalog {
+  font-size: 0.58rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+}
+
+.dsc-dropdown-chevron {
+  color: var(--color-text-muted);
+  transition: transform 0.25s var(--ease-smooth);
+  flex-shrink: 0;
+}
+
+.dsc-dropdown-trigger.open .dsc-dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.dsc-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  border-radius: 10px;
+  padding: 4px;
+  z-index: 40;
+  animation: fadeIn 0.2s ease;
+}
+
+.dsc-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.dsc-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dsc-dropdown-item.active {
+  background: rgba(126, 202, 193, 0.06);
+}
+
+.dsc-dropdown-item-name {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.dsc-dropdown-item.active .dsc-dropdown-item-name {
+  color: var(--color-text-primary);
+}
+
+.dsc-dropdown-item-catalog {
+  font-size: 0.55rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ---- Object Card ---- */
+.dsc-object-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dsc-object-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dsc-object-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.dsc-object-type-badge {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(176, 160, 200, 0.08);
+  border: 1px solid rgba(176, 160, 200, 0.12);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent-lavender);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---- Data Grid ---- */
+.dsc-data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dsc-data-cell {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.dsc-data-value {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.dsc-data-value-sm {
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.dsc-data-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ---- Image Section ---- */
+.dsc-image-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsc-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.dsc-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-smooth);
+}
+
+.dsc-image-container.loaded .dsc-image {
+  opacity: 1;
+}
+
+.dsc-image-skeleton {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.dsc-skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+  animation: dsc-shimmer 1.8s infinite;
+}
+
+@keyframes dsc-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.dsc-image-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+.dsc-credit {
+  font-size: 0.52rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* ---- Description ---- */
+.dsc-description {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsc-description-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.dsc-description-text {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  font-weight: 300;
+  margin: 0;
+}
+
+/* ---- Size Badge ---- */
+.dsc-size-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  align-self: flex-start;
+}
+
+.dsc-size-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.dsc-size-value {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* ---- DSO Trigger Button (on ConstellationInfoPanel) ---- */
+.dsc-trigger-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(126, 202, 193, 0.1);
+  background: rgba(126, 202, 193, 0.04);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  color: var(--color-accent-teal);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.dsc-trigger-btn:hover {
+  background: rgba(126, 202, 193, 0.08);
+  border-color: rgba(126, 202, 193, 0.2);
+}
+
+.dsc-trigger-btn svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.dsc-trigger-btn:hover svg {
+  opacity: 1;
+}
+
+/* ========================================
    Responsive
    ======================================== */
 @media (max-width: 1024px) {
   .sidebar { width: 210px; padding: 20px 12px; }
   .info-panel { width: 310px; right: 16px; padding: 24px; }
   .constellation-info-panel { width: 310px; right: 16px; padding: 24px; }
+  .dsc-panel { width: 300px; right: 340px; padding: 22px; }
   .time-control-hud { padding: 6px 14px; gap: 10px; }
   .time-slider-container { width: 140px; }
 }
@@ -1087,6 +1521,15 @@ html, body, #root {
   .sidebar { display: none; }
   .info-panel,
   .constellation-info-panel {
+    width: calc(100% - 28px);
+    right: 14px;
+    left: 14px;
+    top: auto;
+    bottom: 14px;
+    transform: none;
+    max-height: 50vh;
+  }
+  .dsc-panel {
     width: calc(100% - 28px);
     right: 14px;
     left: 14px;

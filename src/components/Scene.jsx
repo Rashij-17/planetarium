@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import SolarSystem from './SolarSystem';
 import CameraController from './CameraController';
 import ConstellationLines from './ConstellationLines';
+import Polaris from './Polaris';
 
 /**
  * Scene — R3F Canvas with:
@@ -49,6 +50,9 @@ export default function Scene({
             fade
             speed={0.3}
           />
+
+          {/* Polaris — fixed celestial north reference */}
+          <Polaris />
 
           {/* Constellation lines (toggle-able, with active highlight) */}
           <ConstellationLines

@@ -7,7 +7,7 @@ import { constellationStudyData } from '../data/planetData';
  * Displays mythology, key stars, distance range, and best observation season.
  * Uses GSAP transitions matching the Planet InfoPanel style.
  */
-export default function ConstellationInfoPanel({ constellationId, onClose }) {
+export default function ConstellationInfoPanel({ constellationId, onClose, onOpenDSO }) {
   const panelRef = useRef(null);
   const constellation = constellationStudyData.find(c => c.id === constellationId);
 
@@ -88,6 +88,28 @@ export default function ConstellationInfoPanel({ constellationId, onClose }) {
         <div className="info-section-label">Mythology</div>
         <div className="info-section-value">{constellation.mythology}</div>
       </div>
+
+      {/* Deep Sky Objects trigger */}
+      {onOpenDSO && (
+        <button
+          className="dsc-trigger-btn cinfo-animate"
+          onClick={onOpenDSO}
+          id="open-dso-catalogue-btn"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <circle cx="7" cy="7" r="5.5" />
+            <circle cx="7" cy="7" r="2" />
+            <line x1="7" y1="1" x2="7" y2="3" />
+            <line x1="7" y1="11" x2="7" y2="13" />
+            <line x1="1" y1="7" x2="3" y2="7" />
+            <line x1="11" y1="7" x2="13" y2="7" />
+          </svg>
+          <span>Explore Deep Sky Objects</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style={{ marginLeft: 'auto' }}>
+            <path d="M3.5 1.5L7.5 5L3.5 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      )}
 
       {/* Accent bar */}
       <div className="cinfo-animate" style={{

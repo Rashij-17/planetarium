@@ -5,6 +5,7 @@ import InfoPanel from './components/InfoPanel';
 import BottomHUD from './components/BottomHUD';
 import TimeControlHUD from './components/TimeControlHUD';
 import ConstellationInfoPanel from './components/ConstellationInfoPanel';
+import DeepSkyCatalogue from './components/DeepSkyCatalogue';
 import LoadingScreen from './components/LoadingScreen';
 
 /**
@@ -22,6 +23,9 @@ export default function App() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isSimulating, setIsSimulating] = useState(true);
   const [simSpeed, setSimSpeed] = useState(1);
+
+  // Deep Sky Catalogue state
+  const [showDSO, setShowDSO] = useState(false);
 
   const handlePlanetClick = useCallback((planetId) => {
     setSelectedPlanet(prev => prev === planetId ? null : planetId);
@@ -47,6 +51,15 @@ export default function App() {
 
   const handleCloseConstellationInfo = useCallback(() => {
     setActiveConstellation(null);
+    setShowDSO(false);
+  }, []);
+
+  const handleOpenDSO = useCallback(() => {
+    setShowDSO(true);
+  }, []);
+
+  const handleCloseDSO = useCallback(() => {
+    setShowDSO(false);
   }, []);
 
   const handleToggleSimulation = useCallback(() => {
@@ -113,6 +126,15 @@ export default function App() {
           <ConstellationInfoPanel
             constellationId={activeConstellation}
             onClose={handleCloseConstellationInfo}
+            onOpenDSO={handleOpenDSO}
+          />
+        )}
+
+        {/* Deep Sky Catalogue Panel */}
+        {activeConstellation && showDSO && (
+          <DeepSkyCatalogue
+            constellationId={activeConstellation}
+            onClose={handleCloseDSO}
           />
         )}
 
